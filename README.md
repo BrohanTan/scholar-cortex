@@ -20,34 +20,7 @@
 
 ## 安装与构建
 
-应用需要位于 Zotero 数据目录下的 `PaperDrop` 文件夹中，因为它会从应用位置定位 Zotero 的 `storage`、`AI_paper` 和 `zotero.sqlite`。不要把应用放到其他位置后直接运行。
-
-1. 找到 Zotero 数据目录。在 Zotero 中打开「设置 → 高级」，查看数据目录位置。
-2. 将本仓库克隆或解压到该目录下的 `PaperDrop` 文件夹。例如：
-
-   ```text
-   <Zotero 数据目录>/
-   ├── zotero.sqlite
-   ├── storage/
-   ├── AI_paper/
-   └── PaperDrop/
-       ├── build.sh
-       └── …
-   ```
-
-3. 在 Zotero「设置 → 高级」中开启允许此电脑上的其他应用与 Zotero 通信。
-4. 在 `PaperDrop` 目录运行：
-
-   ```bash
-   ./build.sh
-   open "Scholar Cortex.app"
-   ```
-
-构建不需要第三方包管理器或外部依赖。应用使用本机临时签名；首次打开时，如果 macOS 阻止启动，可在 Finder 中按住 Control 点按应用并选择「打开」。
-
-### 让 Codex 自动安装
-
-把下面这段指令发给 Codex。Codex 应先确认 Zotero 数据目录，再安装和构建；如果目标目录已有其他内容或未提交改动，应停下来说明情况，不要覆盖：
+### Codex 一键安装
 
 ```text
 请在这台 Mac 上安装 Scholar Cortex。
@@ -65,8 +38,30 @@
 4. 不要读取、上传、删除或改动 .state、AI_paper、storage、zotero.sqlite 或其中的论文、笔记和凭据。
 5. Chrome 扩展位于 PaperDrop/ChromeExtension。若无法代我在 Chrome 中加载扩展，请告诉我在 chrome://extensions 开启开发者模式并加载该目录。
 
-完成后报告安装路径和构建结果。不要把用户数据或凭据提交到 GitHub。
+完成后报告安装路径和构建结果。
 ```
+
+应用需要位于 Zotero 数据目录下的 `PaperDrop` 文件夹中，因为它会从应用位置定位 Zotero 的 `storage`、`AI_paper` 和 `zotero.sqlite`。不要把应用放到其他位置后直接运行。
+
+1. 找到 Zotero 数据目录。在 Zotero 中打开「设置 → 高级」，查看数据目录位置。
+2. 将本仓库克隆或解压到该目录下的 `PaperDrop` 文件夹。例如：
+   ```text
+   <Zotero 数据目录>/
+   ├── zotero.sqlite
+   ├── storage/
+   ├── AI_paper/
+   └── PaperDrop/
+       ├── build.sh
+       └── …
+   ```
+3. 在 Zotero「设置 → 高级」中开启允许此电脑上的其他应用与 Zotero 通信。
+4. 在 `PaperDrop` 目录运行：
+   ```bash
+   ./build.sh
+   open "Scholar Cortex.app"
+   ```
+
+构建不需要第三方包管理器或外部依赖。应用使用本机临时签名；首次打开时，如果 macOS 阻止启动，可在 Finder 中按住 Control 点按应用并选择「打开」。
 
 ## 同步代码
 
@@ -97,4 +92,4 @@ Git 忽略本机应用、`.state/`、构建输出和 `dist/` 发布包，因此�
 
 ## 开源协议
 
-本项目以 MIT License 发布，第三方材料说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本项目以 MIT License 发布，第三方材料说明见 [THIRD\_PARTY\_NOTICES.md](THIRD_PARTY_NOTICES.md)。
