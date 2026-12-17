@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "论文投递 · ChatGPT / Gemini",
+  "version": "1.0.4",
+  "description": "把论文投递当前选中的 PDF 和论文指令交给 ChatGPT 或 Gemini 聊天框。",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["chat.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
