@@ -45,6 +45,29 @@
 
 构建不需要第三方包管理器或外部依赖。应用使用本机临时签名；首次打开时，如果 macOS 阻止启动，可在 Finder 中按住 Control 点按应用并选择「打开」。
 
+### 让 Codex 自动安装
+
+把下面这段指令发给 Codex。Codex 应先确认 Zotero 数据目录，再安装和构建；如果目标目录已有其他内容或未提交改动，应停下来说明情况，不要覆盖：
+
+```text
+请在这台 Mac 上安装 Scholar Cortex。
+
+仓库：https://github.com/BrohanTan/scholar-cortex
+安装位置：当前 Zotero 数据目录下的 PaperDrop 文件夹。
+
+请按以下步骤操作：
+1. 先从 Zotero「设置 → 高级」确认实际数据目录，不要猜测或使用示例路径。
+2. 检查 <Zotero 数据目录>/PaperDrop：
+   - 如果目录不存在，将上面的仓库克隆到该位置。
+   - 如果它已经是 scholar-cortex 仓库，先检查 Git 工作区；仅在没有本地未提交改动时快进拉取 main。
+   - 如果目录存在但不是这个仓库，或含有未提交改动，先停止并报告，不要覆盖、删除或移动其中内容。
+3. 在 PaperDrop 目录运行 ./build.sh，确认生成 Scholar Cortex.app，并从该位置打开应用。
+4. 不要读取、上传、删除或改动 .state、AI_paper、storage、zotero.sqlite 或其中的论文、笔记和凭据。
+5. Chrome 扩展位于 PaperDrop/ChromeExtension。若无法代我在 Chrome 中加载扩展，请告诉我在 chrome://extensions 开启开发者模式并加载该目录。
+
+完成后报告安装路径和构建结果。不要把用户数据或凭据提交到 GitHub。
+```
+
 ## 同步代码
 
 配置 GitHub 远端后，在该目录执行 `git pull --ff-only origin main` 拉取更新，再运行 `./build.sh` 编译本机应用。也可以运行 `./sync.sh` 一步完成拉取和构建。提交并推送改动使用标准 Git 命令：
