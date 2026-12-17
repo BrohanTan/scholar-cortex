@@ -12,7 +12,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
             credentials: "omit",
             redirect: "error"
         });
-        if (!response.ok) throw new Error("论文投递连接已结束。请从应用重新打开。");
+        if (!response.ok) throw new Error("Scholar Cortex 连接已结束。请从应用重新打开。");
         if (part === "job") return response.json();
         const bytes = new Uint8Array(await response.arrayBuffer());
         let binary = "";
@@ -20,6 +20,6 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
             binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
         }
         return btoa(binary);
-    })().then(value => reply({ value }), () => reply({ error: "无法连接论文投递。请回到应用重新打开。" }));
+    })().then(value => reply({ value }), () => reply({ error: "无法连接 Scholar Cortex。请回到应用重新打开。" }));
     return true;
 });

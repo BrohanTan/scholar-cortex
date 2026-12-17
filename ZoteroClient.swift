@@ -357,7 +357,7 @@ final class ZoteroClient: NSObject, URLSessionTaskDelegate {
             }
             if serverID == server { self.apiKey = nil }
         }
-        let authorization = try JSONSerialization.data(withJSONObject: ["appName": "论文投递"])
+        let authorization = try JSONSerialization.data(withJSONObject: ["appName": "Scholar Cortex"])
         let (data, response) = try await request("/api/local/authorize", method: "POST", body: authorization,
                                                  headers: ["Content-Type": "application/json", "Zotero-Server-ID": server])
         if response.statusCode == 403 { throw PaperDropError("Zotero 未授予写入权限。请在 Zotero 的授权窗口允许后重试。") }

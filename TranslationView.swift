@@ -170,7 +170,7 @@ struct TranslationView: View {
                     }, cancel: { createCategory = false })
             }
         }
-        .alert("论文投递", isPresented: $showError) {
+        .alert("Scholar Cortex", isPresented: $showError) {
             Button("好", role: .cancel) {}
         } message: {
             Text(errorMessage)

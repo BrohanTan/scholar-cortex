@@ -11,7 +11,7 @@ function startPaperDrop() {
 
     const request = async part => {
         const response = await chrome.runtime.sendMessage({ type: "paperdrop", port: Number(job[1]), token: job[2], part });
-        if (!response || response.error) throw new Error(response?.error ?? "论文投递连接不可用。");
+        if (!response || response.error) throw new Error(response?.error ?? "Scholar Cortex 连接不可用。");
         return response.value;
     };
 
@@ -45,8 +45,8 @@ function startPaperDrop() {
             composer = null;
             await new Promise(resolve => setTimeout(resolve, 250));
         }
-        if (!composer) throw new Error("请在 Chrome 登录所选服务，然后从论文投递重新打开。");
-        show("论文投递正在准备 PDF 和论文指令…");
+        if (!composer) throw new Error("请在 Chrome 登录所选服务，然后从 Scholar Cortex 重新打开。");
+        show("Scholar Cortex 正在准备 PDF 和论文指令…");
         const { filename, prompt, chunks } = await request("job");
         if (!Number.isInteger(chunks) || chunks < 1 || chunks > 128) throw new Error("PDF 大小无效。");
         const bytes = [];
@@ -56,7 +56,7 @@ function startPaperDrop() {
         }
         composer = findComposer();
         if (!composer || (composer.value ?? composer.textContent).trim()) {
-            throw new Error("聊天框不可用或已有内容。请从论文投递重新打开 ChatGPT。");
+            throw new Error("聊天框不可用或已有内容。请从 Scholar Cortex 重新打开 ChatGPT。");
         }
         const file = new File(bytes, filename, { type: "application/pdf" });
         const transfer = new DataTransfer();
@@ -76,7 +76,7 @@ function startPaperDrop() {
         const inputArea = current => current?.closest("input-container, .input-area-container, form");
         const visible = element => element.getClientRects().length > 0;
         const existingCards = new Set(Array.from(inputArea(composer)?.querySelectorAll(geminiCards) ?? []).filter(visible));
-        if (gemini && existingCards.size) throw new Error("聊天框已有附件，请从论文投递打开新对话。");
+        if (gemini && existingCards.size) throw new Error("聊天框已有附件，请从 Scholar Cortex 打开新对话。");
 
         async function attachmentVisible(attempts) {
             for (let attempt = 0; attempt < attempts; attempt++) {

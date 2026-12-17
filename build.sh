@@ -6,8 +6,8 @@ mkdir -p "$build/tmp" "$build/module-cache"
 export TMPDIR="$build/tmp"
 export MACOSX_DEPLOYMENT_TARGET=13.0
 
-app="$PWD/论文投递.app"
-stage="$build/论文投递.app"
+app="$PWD/Scholar Cortex.app"
+stage="$build/Scholar Cortex.app"
 mkdir -p "$stage/Contents/MacOS"
 cp Info.plist "$stage/Contents/Info.plist"
 swiftc -O -module-cache-path "$build/module-cache" -o "$stage/Contents/MacOS/PaperDrop" \

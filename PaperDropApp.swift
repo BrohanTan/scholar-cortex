@@ -18,7 +18,7 @@ struct PaperDropApp: App {
     }
 
     var body: some Scene {
-        Window("论文投递", id: "paper-drop") {
+        Window("Scholar Cortex", id: "paper-drop") {
             PaperDropWorkspace(library: PaperLibrary(root: root.resolvingSymlinksInPath()),
                                importer: importer, downloads: downloads)
         }
@@ -101,7 +101,7 @@ private struct PaperDropView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("论文投递").font(.largeTitle.weight(.semibold))
+                Text("Scholar Cortex").font(.largeTitle.weight(.semibold))
                 Text("将 PDF 导入 Zotero，完成后打开全文翻译。")
                     .foregroundStyle(.secondary)
             }

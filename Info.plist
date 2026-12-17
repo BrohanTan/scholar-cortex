@@ -5,19 +5,19 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh_CN</string>
 	<key>CFBundleDisplayName</key>
-	<string>论文投递</string>
+	<string>Scholar Cortex</string>
 	<key>CFBundleExecutable</key>
 	<string>PaperDrop</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.paperdrop.zotero</string>
 	<key>CFBundleName</key>
-	<string>论文投递</string>
+	<string>Scholar Cortex</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.1</string>
+	<string>2.2</string>
 	<key>CFBundleVersion</key>
-	<string>13</string>
+	<string>14</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>NSAppTransportSecurity</key>

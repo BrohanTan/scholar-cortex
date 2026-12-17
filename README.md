@@ -1,4 +1,4 @@
-# 论文投递（PaperDrop）
+# Scholar Cortex
 
 一个面向 macOS 的 Zotero 论文导入、整理和阅读工具。可把 PDF 导入 Zotero 分类，在 `AI_paper` 中建立论文目录并关联 Zotero 附件；支持原文与译文并排预览、论文笔记，以及通过 Chrome 将 PDF 和可编辑指令交给 ChatGPT 或 Gemini。
 
@@ -40,7 +40,7 @@
 
    ```bash
    ./build.sh
-   open "论文投递.app"
+   open "Scholar Cortex.app"
    ```
 
 构建不需要第三方包管理器或外部依赖。应用使用本机临时签名；首次打开时，如果 macOS 阻止启动，可在 Finder 中按住 Control 点按应用并选择「打开」。
@@ -55,14 +55,14 @@ git commit -m "描述改动"
 git push origin main
 ```
 
-Git 忽略本机应用、`.state/`、构建输出和 `dist/` 发布包，因此同步源码不会提交 Zotero 授权凭据、个人配置或论文文件。`论文投递.app` 位于忽略目录；拉取后需构建以更新它。
+Git 忽略本机应用、`.state/`、构建输出和 `dist/` 发布包，因此同步源码不会提交 Zotero 授权凭据、个人配置或论文文件。`Scholar Cortex.app` 位于忽略目录；拉取后需构建以更新它。
 
 ## Chrome 扩展
 
 1. 在 Chrome 地址栏打开 `chrome://extensions`，开启「开发者模式」。
 2. 点「加载已解压的扩展程序」，选择 `PaperDrop/ChromeExtension`。
 3. 在 Chrome 登录 ChatGPT 或 Gemini。
-4. 从论文投递发起翻译或分析，扩展会在对应聊天页面尝试准备附件和指令；请在页面确认附件后再发送。
+4. 从 Scholar Cortex 发起翻译或分析，扩展会在对应聊天页面尝试准备附件和指令；请在页面确认附件后再发送。
 
 扩展仅匹配 `chatgpt.com` 和 `gemini.google.com` 页面，并通过本机回环地址接收当前任务文件。它不读取账号密码或验证码。不同网站的界面变化可能影响附件自动确认；如果附件未出现，请在聊天页面手动添加 PDF。
 
