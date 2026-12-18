@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Scholar Cortex 应用图标</title>
+  <desc id="desc">青绿渐变的 macOS 圆角方形图标，一页白色论文上延伸出琥珀色神经网络节点。</desc>
+  <defs>
+    <linearGradient id="bg" x1="150" y1="92" x2="882" y2="935" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C9B2"/>
+      <stop offset=".36" stop-color="#0D928A"/>
+      <stop offset=".68" stop-color="#0B5467"/>
+      <stop offset="1" stop-color="#071C2A"/>
+    </linearGradient>
+    <radialGradient id="glowTop" cx="0" cy="0" r="1" gradientTransform="translate(266 232) rotate(44) scale(476)">
+      <stop stop-color="#B5FFF3" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#48E0CA" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#48E0CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="0" cy="0" r="1" gradientTransform="translate(752 620) rotate(88) scale(370 320)">
+      <stop stop-color="#FFB63D" stop-opacity=".36"/>
+      <stop offset=".55" stop-color="#FF9F3D" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#FF9F3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="275" y1="230" x2="600" y2="786" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F3FEFC"/>
+      <stop offset="1" stop-color="#CCF3EB"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="543" y1="202" x2="642" y2="307" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8FFF9"/>
+      <stop offset="1" stop-color="#89D9CD"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="540" y1="370" x2="800" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE896"/>
+      <stop offset=".45" stop-color="#FFD25C"/>
+      <stop offset="1" stop-color="#FFAD37"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="230" y1="70" x2="710" y2="955" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6FFF9" stop-opacity=".7"/>
+      <stop offset=".35" stop-color="#C1FFF4" stop-opacity=".12"/>
+      <stop offset=".72" stop-color="#00131D" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#00101A" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="hubGlow" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#FFE28B" stop-opacity=".66"/>
+      <stop offset=".48" stop-color="#FFC54A" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#FFC54A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="80" y1="80" x2="580" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".18"/>
+      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.3" fill="#B7FFF4"/>
+    </pattern>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="nodeShadow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#001722" flood-opacity=".34"/>
+    </filter>
+    <clipPath id="iconClip"><rect x="70" y="70" width="884" height="884" rx="198"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#iconClip)">
+    <rect x="70" y="70" width="884" height="884" fill="url(#bg)"/>
+    <rect x="70" y="70" width="884" height="884" fill="url(#glowTop)"/>
+    <rect x="70" y="70" width="884" height="884" fill="url(#glowWarm)"/>
+    <rect x="655" y="143" width="256" height="205" fill="url(#dots)" opacity=".16"/>
+
+    <g fill="none" stroke="#C6FFF4" opacity=".1">
+      <circle cx="590" cy="543" r="458" stroke-width="2"/>
+      <circle cx="590" cy="543" r="509" stroke-width="1.5"/>
+      <path d="M70 620 360 70" stroke-width="2"/>
+      <path d="M70 716 451 70" stroke-width="1.5"/>
+    </g>
+    <path d="M70 70H434L70 493Z" fill="url(#shine)"/>
+
+    <!-- rear sheet: suggests a library of papers, without adding a second focal point -->
+    <path d="M321 230H558L666 337V723Q666 779 610 779H321Q260 779 260 723V291Q260 230 321 230Z"
+          transform="rotate(6 463 520)" fill="#C7FFF5" opacity=".18"/>
+
+    <!-- front page: cast shadow, paper, folded corner, and editorial rules -->
+    <g transform="rotate(-6 455 519)">
+      <path d="M300 202H544L638 296V724Q638 778 584 778H300Q246 778 246 724V256Q246 202 300 202Z"
+            fill="#001826" opacity=".45" filter="url(#blur)" transform="translate(12 25)"/>
+    </g>
+    <g transform="rotate(-6 455 519)" filter="url(#nodeShadow)">
+      <path d="M300 202H544L638 296V724Q638 778 584 778H300Q246 778 246 724V256Q246 202 300 202Z" fill="url(#paper)"/>
+      <path d="M544 202V272Q544 296 568 296H638Z" fill="url(#fold)"/>
+      <path d="M251 303V256Q251 207 300 207H536" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <g fill="#246673">
+        <rect x="305" y="384" width="193" height="17" rx="8.5"/>
+        <rect x="305" y="429" width="234" height="17" rx="8.5" opacity=".82"/>
+        <rect x="305" y="474" width="135" height="17" rx="8.5" opacity=".55"/>
+      </g>
+      <g fill="#6BA9AB">
+        <rect x="305" y="583" width="68" height="10" rx="5"/>
+        <rect x="305" y="613" width="128" height="10" rx="5" opacity=".8"/>
+        <rect x="305" y="643" width="95" height="10" rx="5" opacity=".55"/>
+      </g>
+      <rect x="304" y="706" width="44" height="9" rx="4.5" fill="#FF9E36" opacity=".95"/>
+    </g>
+
+    <!-- the cortex: amber nodes growing out of the page -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#062F40" opacity=".54" stroke-width="22">
+        <path d="M611 542 785 382M611 542 823 560M611 542 718 730M611 542 527 744M718 730 823 560M785 382 823 560"/>
+      </g>
+      <g stroke="url(#gold)" stroke-width="11">
+        <path d="M611 542 785 382M611 542 823 560M611 542 718 730M611 542 527 744M718 730 823 560M785 382 823 560"/>
+      </g>
+      <g stroke="#FFE59B" stroke-width="3.5" opacity=".75">
+        <path d="M632 522 768 393M630 552 800 559M625 558 713 704M592 556 544 731"/>
+      </g>
+    </g>
+
+    <g filter="url(#nodeShadow)">
+      <g fill="url(#gold)">
+        <circle cx="785" cy="382" r="31"/>
+        <circle cx="823" cy="560" r="27"/>
+        <circle cx="718" cy="730" r="35"/>
+        <circle cx="527" cy="744" r="25"/>
+        <circle cx="611" cy="542" r="43"/>
+      </g>
+      <g fill="#FFF4C0" opacity=".65">
+        <circle cx="776" cy="372" r="9"/>
+        <circle cx="815" cy="551" r="7"/>
+        <circle cx="706" cy="718" r="10"/>
+        <circle cx="519" cy="736" r="6"/>
+        <circle cx="597" cy="528" r="12"/>
+      </g>
+    </g>
+    <circle cx="611" cy="542" r="92" fill="url(#hubGlow)"/>
+    <circle cx="611" cy="542" r="65" fill="none" stroke="#FFE390" stroke-width="3" opacity=".45"/>
+
+    <!-- a spark of insight -->
+    <g fill="#FFE58D">
+      <path d="M298 139Q303 159 323 164Q303 169 298 189Q293 169 273 164Q293 159 298 139Z"/>
+      <path d="M866 243Q869 255 881 258Q869 261 866 273Q863 261 851 258Q863 255 866 243Z" opacity=".85"/>
+    </g>
+
+    <rect x="70" y="70" width="884" height="884" rx="198" fill="none" stroke="url(#rim)" stroke-width="6"/>
+    <rect x="74" y="74" width="876" height="876" rx="194" fill="none" stroke="#00111B" stroke-width="2" opacity=".32"/>
+  </g>
+</svg>

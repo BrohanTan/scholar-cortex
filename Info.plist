@@ -10,6 +10,8 @@
 	<string>PaperDrop</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.paperdrop.zotero</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleName</key>
 	<string>Scholar Cortex</string>
 	<key>CFBundlePackageType</key>
