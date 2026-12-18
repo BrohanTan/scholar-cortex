@@ -1,50 +1,83 @@
-# Scholar Cortex
+<div align="center">
+  <img src="docs/assets/logo.svg" width="104" height="104" alt="Scholar Cortex logo">
+  <h1>Scholar Cortex</h1>
+  <h3>把论文读进 Zotero，把 AI 带进阅读。</h3>
+  <p>为 macOS 打造的本地优先论文工作台。<br>从 PDF 导入、全文翻译到 AI 深度分析，一条工作流完成。</p>
+  <p>
+    <img src="https://img.shields.io/badge/macOS-13%2B-111827?style=flat-square" alt="macOS 13+">
+    <img src="https://img.shields.io/badge/Swift-Native-F05138?style=flat-square&amp;logo=swift&amp;logoColor=white" alt="Native Swift">
+    <img src="https://img.shields.io/badge/Zotero-Desktop-BB252A?style=flat-square" alt="Zotero Desktop">
+    <img src="https://img.shields.io/github/license/BrohanTan/scholar-cortex?style=flat-square&amp;color=0F766E" alt="MIT License">
+  </p>
+  <p>
+    <a href="#一键安装"><strong>一键安装 →</strong></a> &nbsp;·&nbsp;
+    <a href="#overview">项目概览</a> &nbsp;·&nbsp;
+    <a href="#核心功能">核心功能</a> &nbsp;·&nbsp;
+    <a href="#手动安装">手动安装</a>
+  </p>
+</div>
 
-一个面向 macOS 的 Zotero 论文导入、整理和阅读工具。可把 PDF 导入 Zotero 分类，在 `AI_paper` 中建立论文目录并关联 Zotero 附件；支持原文与译文并排预览、论文笔记，以及通过 Chrome 将 PDF 和可编辑指令交给 ChatGPT 或 Gemini。
+## 一键安装
 
-## 功能
-
-- 拖放或批量选择 PDF，并导入 Zotero「我的文库」中的分类。
-- 复用已存在的 Zotero 附件，补齐本地软链接等未完成步骤。
-- 在 `AI_paper` 中按论文整理原文、译文和独立笔记。
-- 原文/译文左右并排预览，按 Zotero 分类和添加时间浏览论文。
-- 通过 Chrome 扩展将 PDF 和指令交给 ChatGPT 或 Gemini；分析 prompt 可编辑和添加。
-- Zotero 凭据和本地配置保存在 `.state`，不需要写入源码或提交到 Git。
-
-## 运行要求
-
-- macOS 13 或更新版本
-- Xcode Command Line Tools（提供 `swiftc`）
-- Zotero 桌面版，并开启本机应用通信
-- Google Chrome，以及已登录的 ChatGPT 和/或 Gemini 账号
-
-## 安装与构建
-
-### Codex 一键安装
+把下面整段提示词交给 Codex，让它完成安装。它会先确认你的 Zotero 数据目录，再检出仓库、构建并启动应用；如果目标位置已有其他内容或未提交改动，它会停下来报告。
 
 ```text
-请在这台 Mac 上安装 Scholar Cortex。
+请在这台 Mac 上安装 Scholar Cortex：https://github.com/BrohanTan/scholar-cortex
 
-仓库：https://github.com/BrohanTan/scholar-cortex
-安装位置：当前 Zotero 数据目录下的 PaperDrop 文件夹。
+1. 从 Zotero「设置 → 高级」确认实际数据目录，将仓库安装到该目录下的 PaperDrop 文件夹，不要猜测路径。
+2. 若 PaperDrop 不存在，克隆仓库；若已是本仓库且工作区干净，仅快进更新 main；其他情况一律停止并报告，不要覆盖、删除或移动已有内容。
+3. 在 PaperDrop 运行 ./build.sh，确认成功生成 Scholar Cortex.app 并打开它。
+4. 除安装所需操作外，不要读取、上传或改动 .state、AI_paper、storage、zotero.sqlite、已有论文、笔记、凭据或 Chrome 账号资料。
+5. Chrome 扩展位于 PaperDrop/ChromeExtension。若无法代我加载，请告诉我如何在 chrome://extensions 开启开发者模式并加载该目录。
 
-请按以下步骤操作：
-1. 先从 Zotero「设置 → 高级」确认实际数据目录，不要猜测或使用示例路径。
-2. 检查 <Zotero 数据目录>/PaperDrop：
-   - 如果目录不存在，将上面的仓库克隆到该位置。
-   - 如果它已经是 scholar-cortex 仓库，先检查 Git 工作区；仅在没有本地未提交改动时快进拉取 main。
-   - 如果目录存在但不是这个仓库，或含有未提交改动，先停止并报告，不要覆盖、删除或移动其中内容。
-3. 在 PaperDrop 目录运行 ./build.sh，确认生成 Scholar Cortex.app，并从该位置打开应用。
-4. 不要读取、上传、删除或改动 .state、AI_paper、storage、zotero.sqlite 或其中的论文、笔记和凭据。
-5. Chrome 扩展位于 PaperDrop/ChromeExtension。若无法代我在 Chrome 中加载扩展，请告诉我在 chrome://extensions 开启开发者模式并加载该目录。
-
-完成后报告安装路径和构建结果。
+完成后报告安装路径、构建结果，以及需要我手动完成的步骤。
 ```
 
-应用需要位于 Zotero 数据目录下的 `PaperDrop` 文件夹中，因为它会从应用位置定位 Zotero 的 `storage`、`AI_paper` 和 `zotero.sqlite`。不要把应用放到其他位置后直接运行。
+## Overview
 
-1. 找到 Zotero 数据目录。在 Zotero 中打开「设置 → 高级」，查看数据目录位置。
-2. 将本仓库克隆或解压到该目录下的 `PaperDrop` 文件夹。例如：
+**从一篇 PDF，到一套留得下来的阅读工作流。**
+
+Scholar Cortex 是一个面向 macOS 的本地优先论文工作台。它不替代 Zotero：Zotero 继续管理你的文献库，Scholar Cortex 把导入、归类、翻译、精读与分析串成一条顺畅的路径。论文进来后，原文、译文、笔记和分析指令都围绕这篇论文组织，而不是散落在下载文件夹与不同聊天窗口里。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-dark.svg">
+    <img src="docs/assets/workflow-light.svg" alt="Scholar Cortex 工作流：导入与归类，同屏精读，交给 AI 深读">
+  </picture>
+</p>
+
+| 少搬文件，多读论文 | 资料由你掌控 | AI 按你的问题工作 |
+| :--- | :--- | :--- |
+| 拖入 PDF，归入 Zotero 分类；论文目录、附件链接与译文归档自动衔接。 | Zotero 仍是文献中心；原文、译文和笔记保存在你的数据目录，不随源码分发。 | ChatGPT 或 Gemini 由你选择，指令可改、可加、可复用，是否发送由你确认。 |
+
+## 核心功能
+
+### 从一份 PDF 开始
+
+把 PDF 拖进窗口，或一次选择多份。目标可以是已有 Zotero 分类，也可以新建。应用会复用已有附件，补齐 `AI_paper` 中缺失的论文目录与软链接，并清理已成功导入的源文件。原文件继续由 Zotero 管理，同时出现在你的阅读目录中。
+
+### 原文、译文与笔记，同屏就位
+
+左侧读原文，右侧读简体中文全文翻译。可以导入已有译文，也可以从应用发起全文翻译；下载的新译文会被自动识别、归档，并切换到阅读视图。笔记按论文独立保存、可随时展开，输入即自动保存。侧边栏按 Zotero 分类与添加时间整理，切换论文不用翻文件夹。
+
+### 分析指令由你定义
+
+内置全文翻译，以及实验结果解析、主方法与架构拆解、公式推导、伪代码实现、观点与结论提取、该领域解析、学术论文评审等分析指令。每条指令都能编辑，也可以添加自己的分析 prompt；不用每次重新解释你想怎么读这篇论文。
+
+### 在 ChatGPT / Gemini 里继续深读
+
+加载 Chrome 扩展后，从应用发起翻译或选择一条分析指令：扩展会在已登录的聊天页面附上当前 PDF，并填入你的指令。发送前由你确认附件和内容，后续追问、比较与整理都可以留在原来的对话里。
+
+## 手动安装
+
+> [!IMPORTANT]
+> 应用必须位于 `<Zotero 数据目录>/PaperDrop`。它会从应用位置定位同级的 `storage`、`AI_paper` 和 `zotero.sqlite`，请勿移到其他位置后直接运行。
+
+**运行要求**：macOS 13 或更新版本 · Xcode Command Line Tools（提供 `swiftc`）· Zotero 桌面版 · Google Chrome。使用翻译和分析功能时，需要在 Chrome 中登录 ChatGPT 和/或 Gemini。
+
+1. 在 Zotero「设置 → 高级」中确认数据目录的位置。
+2. 将本仓库克隆或解压到该目录下的 `PaperDrop` 文件夹：
+
    ```text
    <Zotero 数据目录>/
    ├── zotero.sqlite
@@ -52,44 +85,36 @@
    ├── AI_paper/
    └── PaperDrop/
        ├── build.sh
-       └── …
+       └── ChromeExtension/
    ```
-3. 在 Zotero「设置 → 高级」中开启允许此电脑上的其他应用与 Zotero 通信。
-4. 在 `PaperDrop` 目录运行：
+
+3. 在同一设置页开启本机应用与 Zotero 的通信。
+4. 在 `PaperDrop` 目录构建并打开应用：
+
    ```bash
    ./build.sh
    open "Scholar Cortex.app"
    ```
 
-构建不需要第三方包管理器或外部依赖。应用使用本机临时签名；首次打开时，如果 macOS 阻止启动，可在 Finder 中按住 Control 点按应用并选择「打开」。
-
-## 同步代码
-
-配置 GitHub 远端后，在该目录执行 `git pull --ff-only origin main` 拉取更新，再运行 `./build.sh` 编译本机应用。也可以运行 `./sync.sh` 一步完成拉取和构建。提交并推送改动使用标准 Git 命令：
-
-```bash
-git add <改动的文件>
-git commit -m "描述改动"
-git push origin main
-```
-
-Git 忽略本机应用、`.state/`、构建输出和 `dist/` 发布包，因此同步源码不会提交 Zotero 授权凭据、个人配置或论文文件。`Scholar Cortex.app` 位于忽略目录；拉取后需构建以更新它。
+构建不需要额外的包管理器或 Swift 包依赖。应用使用本机临时签名；首次启动若被 macOS 拦截，请在 Finder 中按住 Control 点按应用，再选择「打开」。
 
 ## Chrome 扩展
 
-1. 在 Chrome 地址栏打开 `chrome://extensions`，开启「开发者模式」。
-2. 点「加载已解压的扩展程序」，选择 `PaperDrop/ChromeExtension`。
-3. 在 Chrome 登录 ChatGPT 或 Gemini。
-4. 从 Scholar Cortex 发起翻译或分析，扩展会在对应聊天页面尝试准备附件和指令；请在页面确认附件后再发送。
+1. 打开 `chrome://extensions`，开启「开发者模式」。
+2. 点击「加载已解压的扩展程序」，选择 `PaperDrop/ChromeExtension` 文件夹。
+3. 在 Chrome 中登录 ChatGPT 或 Gemini。
+4. 回到 Scholar Cortex 发起翻译或分析，在聊天页面确认附件后再发送。
 
-扩展仅匹配 `chatgpt.com` 和 `gemini.google.com` 页面，并通过本机回环地址接收当前任务文件。它不读取账号密码或验证码。不同网站的界面变化可能影响附件自动确认；如果附件未出现，请在聊天页面手动添加 PDF。
+扩展仅匹配 `chatgpt.com` 和 `gemini.google.com`，通过本机回环地址接收当前任务文件。它不读取账号密码或验证码。聊天网站改版可能影响附件的自动填入；如果 PDF 没有出现，请在聊天页面手动添加。
 
 ## 数据与隐私
 
-- `.state/` 含 Zotero 授权信息、prompt、下载任务和本地状态，已加入 `.gitignore`。不要提交该目录。
-- PDF 和译文由用户选择存放在 Zotero 数据目录及 `AI_paper` 中，不包含在源码包或 GitHub 仓库。
-- 向 ChatGPT 或 Gemini 发送论文会将文件交给相应服务处理，请仅发送你有权上传的文件。
+- `.state/` 保存 Zotero 授权信息、分析指令、下载任务和本地状态，已加入 `.gitignore`；不要提交或分享该目录。
+- PDF、译文和笔记保存在你的 Zotero 数据目录中，不包含在源码或 GitHub 仓库里。
+- 把论文交给 ChatGPT 或 Gemini，意味着文件将交由相应服务处理。请仅发送你有权上传的内容。
 
 ## 开源协议
 
-本项目以 MIT License 发布，第三方材料说明见 [THIRD\_PARTY\_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本项目以 [MIT License](LICENSE) 发布。内置分析指令的第三方参考见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+<p align="center"><sub>如果 Scholar Cortex 对你的阅读有帮助，欢迎 Star 支持这个项目。</sub></p>

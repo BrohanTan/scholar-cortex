@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Scholar Cortex</title>
+  <desc id="desc">一个青绿色圆角图标：一页论文与代表 AI 分析的琥珀色节点网络。</desc>
+  <defs>
+    <linearGradient id="bg" x1="14" y1="10" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12A594"/>
+      <stop offset=".52" stop-color="#0C726E"/>
+      <stop offset="1" stop-color="#0A263D"/>
+    </linearGradient>
+    <linearGradient id="page" x1="30" y1="21" x2="79" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6F3ED"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#06232B" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="29" fill="url(#bg)"/>
+  <circle cx="105" cy="18" r="44" fill="#5EEAD4" opacity=".14"/>
+  <circle cx="18" cy="127" r="46" fill="#041C29" opacity=".3"/>
+  <g filter="url(#shadow)">
+    <path d="M39 21h25l15 15v60a9 9 0 0 1-9 9H39a9 9 0 0 1-9-9V30a9 9 0 0 1 9-9Z" fill="url(#page)"/>
+    <path d="M64 21v10a5 5 0 0 0 5 5h10L64 21Z" fill="#A5E4DA"/>
+  </g>
+  <g fill="#708D9B" opacity=".8">
+    <rect x="39" y="48" width="20" height="4.5" rx="2.25"/>
+    <rect x="39" y="57" width="27" height="4.5" rx="2.25"/>
+    <rect x="39" y="66" width="16" height="4.5" rx="2.25"/>
+  </g>
+  <g fill="none" stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round">
+    <path d="M96 85 108 66M96 85l16 9M96 85l-4 22"/>
+  </g>
+  <g fill="#FCD34D">
+    <circle cx="108" cy="66" r="3.6"/>
+    <circle cx="112" cy="94" r="3.6"/>
+    <circle cx="92" cy="107" r="3.6"/>
+    <circle cx="96" cy="85" r="10" opacity=".16"/>
+    <circle cx="96" cy="85" r="5.8"/>
+  </g>
+</svg>

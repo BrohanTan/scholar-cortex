@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Scholar Cortex 工作流</title>
+  <desc id="desc">三步工作流：导入与归类，将 PDF 导入 Zotero 分类并建立论文目录与附件链接；同屏精读，原文与译文左右并排，笔记自动保存；交给 AI 深读，用 Chrome 扩展将 PDF 和可编辑指令交给 ChatGPT 或 Gemini 分析。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFA"/>
+      <stop offset="1" stop-color="#EEF7F5"/>
+    </linearGradient>
+    <filter id="card" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0C4A42" flood-opacity=".07"/>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="1198" height="298" rx="32" fill="url(#bg)" stroke="#D9E7E3" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+    <text x="44" y="43" fill="#0F766E" font-size="13" font-weight="700" letter-spacing="2.2">HOW IT WORKS</text>
+    <text x="1156" y="43" text-anchor="end" fill="#768B97" font-size="13" letter-spacing=".6">PDF · Zotero · Insight</text>
+
+    <g filter="url(#card)">
+      <rect x="44" y="67" width="330" height="202" rx="22" fill="#FFFFFF" stroke="#D9E7E3" stroke-width="1.5"/>
+      <rect x="71" y="80" width="40" height="26" rx="8" fill="#DDF3EF"/>
+      <rect x="435" y="67" width="330" height="202" rx="22" fill="#FFFFFF" stroke="#D9E7E3" stroke-width="1.5"/>
+      <rect x="462" y="80" width="40" height="26" rx="8" fill="#FCF0DA"/>
+      <rect x="826" y="67" width="330" height="202" rx="22" fill="#FFFFFF" stroke="#D9E7E3" stroke-width="1.5"/>
+      <rect x="853" y="80" width="40" height="26" rx="8" fill="#E8E7FD"/>
+    </g>
+
+    <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#81949E">
+      <text x="374" y="98" text-anchor="end">CAPTURE</text>
+      <text x="765" y="98" text-anchor="end">READ</text>
+      <text x="1156" y="98" text-anchor="end">ASK</text>
+    </g>
+    <g font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">
+      <text x="91" y="98" fill="#0F766E">01</text>
+      <text x="482" y="98" fill="#B45309">02</text>
+      <text x="873" y="98" fill="#4F46E5">03</text>
+    </g>
+
+    <g font-size="24" font-weight="700" fill="#102A37">
+      <text x="71" y="151">导入与归类</text>
+      <text x="462" y="151">同屏精读</text>
+      <text x="853" y="151">交给 AI 深读</text>
+    </g>
+    <g font-size="16" fill="#536B78">
+      <text x="71" y="184">拖入 PDF，归类到 Zotero 分类。</text>
+      <text x="71" y="211">论文目录与附件链接一并就位。</text>
+      <text x="462" y="184">原文与译文左右并排，</text>
+      <text x="462" y="211">笔记可展开、自动保存。</text>
+      <text x="853" y="184">用 Chrome 扩展把 PDF 和可编辑指令</text>
+      <text x="853" y="211">交给 ChatGPT 或 Gemini 分析。</text>
+    </g>
+
+    <g fill="none" stroke="#9CB4B4" stroke-width="2" stroke-linecap="round">
+      <path d="M383 168H413"/>
+      <path d="M774 168h38"/>
+    </g>
+    <g fill="#9CB4B4">
+      <path d="m414 163 9 5-9 5Z"/>
+      <path d="m814 163 9 5-9 5Z"/>
+    </g>
+  </g>
+</svg>
